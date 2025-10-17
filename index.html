@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Computation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Grade Computation</h2>
+    <input type="number" id="attendance" placeholder="Attendance Grade">
+    <input type="number" id="quiz" placeholder="Quiz Grades">
+    <input type="number" id="exam" placeholder="Exam Grade">
+    <button onclick="computeGrade()">Compute</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function computeGrade() {
+      let attendance = parseFloat(document.getElementById('attendance').value);
+      let quiz = parseFloat(document.getElementById('quiz').value);
+      let exam = parseFloat(document.getElementById('exam').value);
+
+      if (isNaN(attendance) || isNaN(quiz) || isNaN(exam)) {
+        document.getElementById('result').innerHTML = "Please enter all grades.";
+        return;
+      }
+
+      let finalGrade = (quiz * 0.3) + (attendance * 0.3) + (exam * 0.4);
+
+      document.getElementById('result').innerHTML = `
+        <strong>Final Grade:</strong> ${finalGrade.toFixed(2)} <br>
+        
+      `;
+    }
+  </script>
+</body>
+</html>
